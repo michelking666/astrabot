@@ -1,0 +1,7 @@
+astrabot
+Copyright (c) 2026 astrabot contributors
+
+This distribution contains the standalone astrabot workspace.
+Third-party packages, including React, Lucide, markdown-it, PDF.js and
+document readers, retain their own licenses. See package-lock.json for
+the exact dependency versions and the licenses shipped with those packages.

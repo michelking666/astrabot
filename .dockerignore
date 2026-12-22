@@ -1,0 +1,13 @@
+**
+!package.json
+!package-lock.json
+!build.mjs
+!client/
+!client/*.ts
+!client/*.tsx
+!client/*.css
+!client/index.html
+!server/
+!server/*.mjs
+!LICENSE
+!NOTICE

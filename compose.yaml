@@ -1,0 +1,16 @@
+services:
+  astrabot:
+    build: .
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3080:3080"
+    environment:
+      ASTRABOT_MODEL: ${ASTRABOT_MODEL:-}
+      ASTRABOT_MODEL_URL: ${ASTRABOT_MODEL_URL:-}
+      ASTRABOT_MODEL_KEY: ${ASTRABOT_MODEL_KEY:-}
+      ASTRABOT_PUBLIC_ORIGIN: ${ASTRABOT_PUBLIC_ORIGIN:-}
+    volumes:
+      - state:/data
+volumes:
+  state:

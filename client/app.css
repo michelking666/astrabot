@@ -1,0 +1,386 @@
+:root {
+  --ui-alias-bg-base: #fff;
+  --ui-alias-bg-layer-1: #fbfcfc;
+  --ui-alias-brand-primary: #23556c;
+  --ui-alias-brand-text: #215d7b;
+  --ui-alias-state-business-primary: #245b76;
+  --ui-alias-button-primary-fill: #22546f;
+  --ui-alias-label-primary: #1b2830;
+  --ui-alias-label-primary-inverted: white;
+  --ui-alias-label-secondary: #536570;
+  --ui-alias-label-tertiary: #6d7983;
+  --ui-alias-label-caption: #788690;
+  --ui-alias-border-l1: #e8ebed;
+  --ui-alias-border-l2: #dbe1e5;
+  --ui-alias-border-l3: #cbd5db;
+  --ui-alias-state-error-primary: #af333b;
+  --ui-alias-state-success-primary: #167360;
+  --ui-alias-interactive-bg-hover: #1726370a;
+  --ui-alias-interactive-bg-hover-solid: #f1f4f6;
+  --ui-specific-bubble: #ecf2f6;
+  --ui-specific-input-major: #f4f6f7;
+  --ui-specific-selector: #e2ebf0;
+  --ui-radius-sm: 7px;
+  --ui-radius-md: 9px;
+  --ui-radius-lg: 12px;
+  --ui-radius-panel: 17px;
+  --ui-shadow-lv2: 0 10px 38px #1227381f;
+  --ui-elevation-soft: 0 3px 10px #1525370e;
+  font:
+    15px/1.55 -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'PingFang SC',
+    'Microsoft YaHei',
+    sans-serif;
+  color: var(--ui-alias-label-primary);
+  background: var(--ui-alias-bg-base);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+a {
+  color: var(--ui-alias-brand-text);
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 7px;
+}
+button:hover:not(:disabled) {
+  background-color: var(--ui-alias-interactive-bg-hover);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+input,
+textarea,
+select {
+  border: 1px solid var(--ui-alias-border-l2);
+  background: white;
+  padding: 9px;
+  border-radius: 7px;
+  min-width: 0;
+}
+svg {
+  flex: none;
+}
+:focus-visible {
+  outline: 2px solid #4588ac;
+  outline-offset: 2px;
+}
+[hidden] {
+  display: none !important;
+}
+.welcome {
+  height: 100dvh;
+  background: radial-gradient(ellipse at center, #dfe8e8, #f5f5f2 74%);
+  display: grid;
+  place-items: center;
+}
+.welcome .ab-account-dialog {
+  border: 1px solid #d1dadf;
+  border-radius: 17px;
+  box-shadow: var(--ui-shadow-lv2);
+  background: white;
+  padding: 30px;
+  width: min(380px, 91vw);
+}
+.welcome .ab-account-dialog::backdrop {
+  background: none;
+}
+.welcome .ab-account-dialog-heading {
+  font-size: 21px;
+  margin-bottom: 24px;
+}
+.welcome .ab-account-form {
+  display: grid;
+  gap: 17px;
+}
+.welcome .ab-account-form label {
+  display: grid;
+  gap: 7px;
+}
+.welcome input {
+  width: 100%;
+  height: 42px;
+}
+.welcome .ab-account-form button[type='submit'] {
+  display: block;
+  background: #22546f;
+  color: #fff;
+  margin-top: 6px;
+  height: 42px;
+}
+.layout {
+  height: 100dvh;
+  display: flex;
+  overflow: hidden;
+}
+.ab-sidebar {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 260px;
+  width: 260px;
+  background: #f7f8f8;
+  border-right: 1px solid #e9ecee;
+  font-size: 14px;
+  padding: 0 11px;
+}
+.brand,
+.bar,
+.identity,
+.row,
+.ab-thread-heading,
+.ab-header-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.brand {
+  height: 59px;
+  font-size: 21px;
+  font-weight: 650;
+  letter-spacing: -0.75px;
+  padding: 0 10px;
+  gap: 9px;
+}
+.brand svg {
+  color: #245b76;
+}
+.tools {
+  display: grid;
+  gap: 1px;
+  padding: 6px 0 12px;
+  border-bottom: 1px solid #e4e8ea;
+}
+.tools button,
+.ab-nav-button {
+  width: 100%;
+  padding: 8px 11px;
+  gap: 10px;
+  text-align: left;
+  min-width: 0;
+}
+.ab-nav-button span,
+.identity strong,
+.ab-header-title > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+button[aria-current='page'],
+button[aria-pressed='true'] {
+  background: #e5edf2;
+  color: #184662;
+}
+.rooms,
+.settings,
+.ab-peer-chat-scroll {
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+  scrollbar-width: thin;
+}
+.rooms {
+  padding: 7px 0;
+}
+.ab-nav-section-label {
+  margin: 16px 10px 4px;
+  color: #627680;
+  font-size: 12px;
+}
+.ab-thread-heading .ab-nav-button {
+  font-weight: 550;
+  flex: 1;
+}
+.ab-thread {
+  padding-left: 30px;
+}
+.ab-thread time {
+  margin-left: auto;
+  font-size: 11px;
+  color: #69808d;
+}
+.identity {
+  padding: 13px 6px;
+  gap: 10px;
+  border-top: 1px solid #dfe6ea;
+}
+.identity strong {
+  flex: 1;
+  font-weight: 500;
+}
+.identity span,
+.badge {
+  background: #e1ebee;
+  color: #24566c;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+}
+.badge {
+  width: 60px;
+  height: 60px;
+}
+.results > button {
+  display: grid;
+  text-align: left;
+  overflow-wrap: anywhere;
+  width: 100%;
+}
+.results input {
+  width: 100%;
+}
+.ab-shell,
+.ab-stream {
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.bar {
+  min-height: 58px;
+  padding: 0 22px;
+  border-bottom: 1px solid #edf0f1;
+}
+.ab-header-title {
+  font-weight: 550;
+}
+.ab-icon-button {
+  color: #596e7a;
+}
+.ab-open,
+.open,
+.shade {
+  display: none;
+}
+.ab-peer-chat-scroll {
+  padding: 0 20px;
+  overscroll-behavior: contain;
+}
+.ab-peer-chat-stream {
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 746px;
+  min-width: 0;
+}
+.ab-peer-msg-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ab-peer-msg-sender {
+  font-size: 12px;
+  color: #617582;
+}
+.ab-peer-msg-bubble {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.ab-peer-msg-bubble pre {
+  padding: 14px 18px;
+  background: #f0f3f6;
+  overflow: auto;
+  border-radius: 12px;
+}
+.ab-account-report table {
+  display: block;
+  overflow: auto;
+}
+.ab-account-composer {
+  box-shadow:
+    0 0 0 1px #dde4e7,
+    0 4px 12px #3849580a;
+}
+.ab-account-composer:focus-within {
+  box-shadow: 0 0 0 1px #93aebb;
+}
+.ab-account-empty {
+  margin-bottom: 6px;
+}
+.ab-agent-modal {
+  color: inherit;
+  border: 1px solid #e2e5e8;
+  border-radius: 14px;
+  background: white;
+}
+.ab-account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ab-account-form label:not(.ab-account-check) {
+  display: grid;
+  gap: 6px;
+}
+.ab-account-form fieldset {
+  border: 1px solid #dbe5e9;
+  border-radius: 9px;
+  min-width: 0;
+}
+.ab-account-form button[type='submit'] {
+  justify-content: center;
+  background: #22546f;
+  color: white;
+}
+.notice {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 9px 16px;
+  border-radius: 9px;
+  background: #22384a;
+  color: #fff;
+  z-index: 6;
+}
+@media (max-width: 760px) {
+  .ab-sidebar {
+    display: none;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(86vw, 300px);
+    z-index: 10;
+  }
+  [data-drawer='true'] .ab-sidebar {
+    display: flex;
+  }
+  .shade {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border-radius: 0;
+    background: #1b26374d;
+    z-index: 9;
+  }
+  .open {
+    display: flex;
+  }
+  .bar {
+    padding: 0 10px;
+  }
+}

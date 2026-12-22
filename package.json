@@ -1,0 +1,37 @@
+{
+  "name": "astrabot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-hosted multi-user AI workspace with personal bots, shared skills and reviewable team conversations.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "node --env-file-if-exists=.env server/server.mjs",
+    "user:add": "node --env-file-if-exists=.env server/user.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@e965/xlsx": "0.20.3",
+    "lucide-react": "1.95.0",
+    "mammoth": "1.13.1",
+    "markdown-it": "14.3.4",
+    "pdfjs-dist": "6.3.289",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "word-extractor": "1.0.4",
+    "yauzl": "3.4.0"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "14.2.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3"
+  }
+}
